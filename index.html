@@ -23,8 +23,8 @@
   --mint:#29f0ba; --amber:#ffc15c; --coral:#ff536c;
   --line:rgba(39,231,255,.22); --line-soft:rgba(39,231,255,.12);
   --font-display:'Rajdhani',Arial,sans-serif; --font-body:'Inter',Segoe UI,Arial,sans-serif; --font-mono:'JetBrains Mono',Consolas,monospace;
-  --bg-filter:invert(.93) hue-rotate(180deg) brightness(.92) saturate(1.3) blur(3px);
-  --bg-opacity:.28;
+  --bg-filter:invert(1) hue-rotate(180deg) brightness(2.8) saturate(1.6) blur(1px);
+  --bg-opacity:.55;
   --accent-live:var(--cyan);
   --body-bg:radial-gradient(circle at 50% 25%,#0a2c37 0,#031017 32%,var(--ink) 72%);
   --nav-bg:rgba(2,7,11,.86);
@@ -41,8 +41,8 @@
   --ink:#eef5f7; --panel:#ffffff; --panel2:#ffffffdd; --panel3:#e9f3f5;
   --text:#0b1c24; --muted:#3f626c; --dim:#6c8c95;
   --line:rgba(0,116,140,.28); --line-soft:rgba(0,116,140,.16);
-  --bg-filter:blur(3px);
-  --bg-opacity:.4;
+  --bg-filter:blur(1px);
+  --bg-opacity:.7;
   --body-bg:radial-gradient(circle at 50% 25%,#ffffff 0,#f2fafb 32%,var(--ink) 72%);
   --nav-bg:rgba(255,255,255,.86);
   --card-bg:linear-gradient(145deg,#ffffffee,#f2fafbee);
@@ -65,7 +65,17 @@ h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.01em;text-wrap:balan
 
 /* ---- shell / nav ---- */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .4s ease}
-.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.06em;font-size:1.05rem;white-space:nowrap}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.06em;font-size:1.05rem;white-space:nowrap;display:flex;align-items:center;gap:0}
+.nav-avatar{width:0;height:36px;border-radius:50%;object-fit:cover;object-position:center 18%;margin-right:0;opacity:0;border:2px solid var(--cyan);box-shadow:0 0 10px #27e7ff66;transition:width .3s ease,opacity .3s ease,margin .3s ease;flex:none}
+body.past-home .nav-avatar{width:36px;opacity:1;margin-right:10px}
+.nav-contact{display:flex;gap:8px;max-width:0;overflow:hidden;opacity:0;transition:max-width .35s ease,opacity .3s ease}
+body.past-home .nav-contact{max-width:640px;opacity:1}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#27e7ff0d;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap;transition:.15s}
+.nav-pill:hover{background:#27e7ff1e;border-color:#27e7ff}
+.btn-schedule{font-family:var(--font-display);font-weight:600;letter-spacing:.04em;background:linear-gradient(135deg,#10bfdc,#087d9d);border:0;color:#03141a;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:.92rem;white-space:nowrap;transition:.15s}
+.btn-schedule:hover{filter:brightness(1.08)}
+.nav button.btn-schedule.active{background:linear-gradient(135deg,#10bfdc,#087d9d);color:#03141a;box-shadow:0 0 22px #27e7ff88}
+@media(max-width:980px){.nav-contact{display:none!important}}
 .brand b{color:var(--cyan);font-weight:700}
 .links{display:flex;gap:4px;flex-wrap:wrap}
 .nav button{font-family:var(--font-display);font-weight:600;letter-spacing:.05em;background:none;border:1px solid transparent;color:#86aab5;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:.92rem;transition:.15s}
@@ -74,7 +84,7 @@ h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.01em;text-wrap:balan
 .theme-toggle{font-family:var(--font-mono);font-size:.78rem;border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 13px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .theme-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
 
-.wrap{width:min(1180px,92%);margin:auto;position:relative}
+.wrap{width:100%;margin:auto;position:relative;padding:0 4%;box-sizing:border-box}
 main.wrap{padding-left:26px}
 section{padding:64px 0;position:relative;isolation:isolate}
 section.bgsec:before{content:'';position:absolute;inset:-8px;z-index:-2;background-size:cover;background-position:center;filter:var(--bg-filter);opacity:var(--bg-opacity);transition:opacity .4s ease,filter .4s ease}
@@ -227,12 +237,17 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
 
 
 <nav class="nav">
-  <div class="brand">Xavier Mascarenhas</div>
+  <div class="brand"><img class="nav-avatar" src="assets/xavier-photo.jpg" alt="">Xavier Mascarenhas</div>
   <div class="links">
     <button class="active" onclick="tab('home',this)">Home</button>
     <button onclick="tab('about',this)">About</button>
     <button onclick="tab('experience',this)">Experience</button>
-    <button onclick="tab('calendar',this)">Calendar</button>
+    <div class="nav-contact">
+      <a class="nav-pill" href="https://www.linkedin.com/in/xavier-mascarenhas-1676471aa/" target="_blank" rel="noopener" title="LinkedIn">🔗 LinkedIn</a>
+      <a class="nav-pill" href="mailto:xavier.mascarenhas.energy@gmail.com" title="Email">✉ xavier.mascarenhas.energy@gmail.com</a>
+      <a class="nav-pill" href="tel:+351936111602" title="Phone">☎ +351 936 111 602</a>
+    </div>
+    <button class="btn-schedule" onclick="tab('calendar',this)">Schedule interview</button>
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀ Light</button>
   </div>
 </nav>
@@ -490,6 +505,7 @@ const setActive=(id)=>{
   if(navButtons[id]) navButtons[id].classList.add('active');
   document.querySelectorAll('.cable-node').forEach(n=>n.classList.toggle('active',n.dataset.section===id));
   document.documentElement.style.setProperty('--accent-live',accentMap[id]||'var(--cyan)');
+  document.body.classList.toggle('past-home',id!=='home');
 };
 const spy=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting) setActive(e.target.id); });
