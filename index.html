@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ============================================================
      XAVIER MASCARENHAS — INTERACTIVE PROFESSIONAL WORKSPACE
      Deliberate single-theme HUD/console design.
@@ -23,10 +23,40 @@
   --mint:#29f0ba; --amber:#ffc15c; --coral:#ff536c;
   --line:rgba(39,231,255,.22); --line-soft:rgba(39,231,255,.12);
   --font-display:'Rajdhani',Arial,sans-serif; --font-body:'Inter',Segoe UI,Arial,sans-serif; --font-mono:'JetBrains Mono',Consolas,monospace;
+  --bg-filter:invert(.93) hue-rotate(180deg) brightness(.92) saturate(1.3) blur(3px);
+  --bg-opacity:.28;
+  --accent-live:var(--cyan);
+  --body-bg:radial-gradient(circle at 50% 25%,#0a2c37 0,#031017 32%,var(--ink) 72%);
+  --nav-bg:rgba(2,7,11,.86);
+  --card-bg:linear-gradient(145deg,#0a1c26ee,#041018ee);
+  --input-bg:#02090e;
+  --input-text:#fff;
+  --cal-bg:#031018;
+  --cal-day-bg:#07151d;
+  --cal-time-bg:#061119;
+  --text-strong:#fff;
+  --text-soft:#c5dbe1;
+}
+:root[data-theme="light"]{
+  --ink:#eef5f7; --panel:#ffffff; --panel2:#ffffffdd; --panel3:#e9f3f5;
+  --text:#0b1c24; --muted:#3f626c; --dim:#6c8c95;
+  --line:rgba(0,116,140,.28); --line-soft:rgba(0,116,140,.16);
+  --bg-filter:blur(3px);
+  --bg-opacity:.4;
+  --body-bg:radial-gradient(circle at 50% 25%,#ffffff 0,#f2fafb 32%,var(--ink) 72%);
+  --nav-bg:rgba(255,255,255,.86);
+  --card-bg:linear-gradient(145deg,#ffffffee,#f2fafbee);
+  --input-bg:#ffffff;
+  --input-text:#0b1c24;
+  --cal-bg:#ffffff;
+  --cal-day-bg:#e9f3f5;
+  --cal-time-bg:#f2fafb;
+  --text-strong:#0b1c24;
+  --text-soft:#1e3540;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 50% 25%,#0a2c37 0,#031017 32%,var(--ink) 72%);color:var(--text);font-family:var(--font-body);min-height:100%;padding-inline:0;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--body-bg);color:var(--text);font-family:var(--font-body);min-height:100%;padding-inline:0;-webkit-font-smoothing:antialiased;transition:background .4s ease,color .4s ease}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.01em;text-wrap:balance;margin:0}
 .mono{font-family:var(--font-mono)}
@@ -34,24 +64,42 @@ h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.01em;text-wrap:balan
 ::selection{background:var(--cyan);color:#031017}
 
 /* ---- shell / nav ---- */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(2,7,11,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .4s ease}
 .brand{font-family:var(--font-display);font-weight:700;letter-spacing:.06em;font-size:1.05rem;white-space:nowrap}
 .brand b{color:var(--cyan);font-weight:700}
 .links{display:flex;gap:4px;flex-wrap:wrap}
 .nav button{font-family:var(--font-display);font-weight:600;letter-spacing:.05em;background:none;border:1px solid transparent;color:#86aab5;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:.92rem;transition:.15s}
-.nav button:hover{color:#fff;background:var(--cyan-dim)}
+.nav button:hover{color:var(--text-strong);background:var(--cyan-dim)}
 .nav button.active{color:#031017;background:var(--cyan);box-shadow:0 0 18px #27e7ff55}
+.theme-toggle{font-family:var(--font-mono);font-size:.78rem;border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 13px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
 
-.wrap{width:min(1180px,92%);margin:auto}
-section{padding:64px 0}
+.wrap{width:min(1180px,92%);margin:auto;position:relative}
+main.wrap{padding-left:26px}
+section{padding:64px 0;position:relative;isolation:isolate}
+section.bgsec:before{content:'';position:absolute;inset:-8px;z-index:-2;background-size:cover;background-position:center;filter:var(--bg-filter);opacity:var(--bg-opacity);transition:opacity .4s ease,filter .4s ease}
+section.bgsec:after{content:'';position:absolute;inset:-2px;z-index:-1;background:radial-gradient(circle at 70% 22%,transparent 0%,var(--ink) 62%),linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,transparent 60%)}
+#home.bgsec:before{background-image:url(assets/bg_home.jpg)}
+#about.bgsec:before{background-image:url(assets/bg_about.jpg)}
+#experience.bgsec:before{background-image:url(assets/bg_experience.jpg)}
+#calendar.bgsec:before{background-image:url(assets/bg_calendar.jpg)}
 .fadein{animation:fadeIn .5s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---- electricity cable (scroll transition) ---- */
+.cable{position:absolute;top:0;bottom:0;left:-26px;width:26px;display:flex;justify-content:center;z-index:5;pointer-events:none}
+.cable-track{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--line) 4%,var(--line) 96%,transparent);box-shadow:0 0 10px var(--accent-live)}
+.cable-spark{position:absolute;left:50%;width:9px;height:46px;margin-left:-4.5px;border-radius:5px;background:linear-gradient(to bottom,transparent,var(--accent-live),transparent);filter:drop-shadow(0 0 6px var(--accent-live));animation:spark-flow 3.6s linear infinite}
+@keyframes spark-flow{0%{top:-10%}100%{top:110%}}
+.cable-node{position:absolute;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--panel);border:2px solid var(--line);transition:.3s;box-shadow:0 0 0 0 transparent}
+.cable-node.active{border-color:var(--accent-live);background:var(--accent-live);box-shadow:0 0 16px var(--accent-live),0 0 34px var(--accent-live)}
+@media(max-width:980px){.cable{display:none}main.wrap{padding-left:0}}
 .ey{color:var(--cyan);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
 .section-title{font-size:clamp(1.7rem,3.4vw,2.35rem);margin:8px 0;font-weight:700}
 .sub{color:var(--muted);margin-bottom:30px;max-width:62ch;line-height:1.6}
 
 /* ---- buttons ---- */
-.btn{font-family:var(--font-display);font-weight:600;letter-spacing:.04em;padding:12px 18px;border-radius:9px;border:1px solid #27e7ff55;background:#27e7ff0d;color:#fff;cursor:pointer;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:.15s}
+.btn{font-family:var(--font-display);font-weight:600;letter-spacing:.04em;padding:12px 18px;border-radius:9px;border:1px solid #27e7ff55;background:#27e7ff0d;color:var(--text-strong);cursor:pointer;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:.15s}
 .btn:hover{background:#27e7ff1e;border-color:#27e7ff}
 .primary{background:linear-gradient(135deg,#10bfdc,#087d9d);border:0;color:#03141a}
 .primary:hover{filter:brightness(1.08)}
@@ -59,12 +107,24 @@ section{padding:64px 0}
 .actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
 
 /* ---- hero ---- */
-.hero{min-height:calc(100vh - 68px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;padding-top:36px}
-.hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:.94;letter-spacing:-.02em;margin:14px 0}
+.hero{min-height:calc(100vh - 68px);display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto auto;align-items:start;gap:18px 35px;padding-top:36px}
+.hero-text{grid-column:1;grid-row:1}
+.hero h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.02em;margin:14px 0}
 .hero h1 span{color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
-.lead{font-size:1.04rem;line-height:1.75;color:#c5dbe1;max-width:56ch}
-.lead b{color:#fff}
-.visual{height:400px;display:grid;place-items:center;position:relative}
+.lead{font-size:1.04rem;line-height:1.75;color:var(--text-soft);max-width:56ch}
+.lead b{color:var(--text-strong)}
+.role-title{display:block;font-size:1.32rem;font-family:var(--font-display);font-weight:700;letter-spacing:.01em;color:var(--text-strong);margin-bottom:8px}
+.actions{grid-column:1;grid-row:2;margin-top:0}
+.visual{grid-column:2;grid-row:1;height:340px;display:grid;place-items:center;position:relative}
+.contact-row{grid-column:2;grid-row:2;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:#27e7ff0d;color:var(--text);text-decoration:none;font-size:.82rem;transition:.15s;white-space:nowrap}
+.pill:hover{background:#27e7ff1e;border-color:#27e7ff}
+@media(max-width:980px){
+  .hero-text{grid-column:1;grid-row:1}
+  .visual{grid-column:1;grid-row:2;height:260px;margin:10px 0}
+  .actions{grid-column:1;grid-row:3}
+  .contact-row{grid-column:1;grid-row:4;justify-content:flex-start;margin-top:4px}
+}
 .visual:before{content:'';position:absolute;width:340px;height:340px;border:1px solid #27e7ff33;border-radius:50%;animation:spin 26s linear infinite}
 .visual:after{content:'';position:absolute;width:300px;height:300px;border:1px dashed #27e7ff22;border-radius:50%;animation:spin 18s linear infinite reverse}
 .portrait{position:relative;width:272px;height:272px;border-radius:50%;object-fit:cover;object-position:center 18%;box-shadow:0 0 0 2px #27e7ff55,0 0 45px #27e7ff55,0 0 90px #27e7ff22;z-index:1}
@@ -72,7 +132,7 @@ section{padding:64px 0}
 @keyframes pulse{50%{transform:scale(1.05);filter:brightness(1.15)}}
 
 /* ---- cards / tags ---- */
-.card{background:linear-gradient(145deg,#0a1c26ee,#041018ee);border:1px solid var(--line);border-radius:15px;padding:24px}
+.card{background:var(--card-bg);border:1px solid var(--line);border-radius:15px;padding:24px;transition:background .4s ease}
 .card p{color:var(--muted);line-height:1.7;margin:8px 0 0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -88,7 +148,7 @@ section{padding:64px 0}
 .edu-meta{color:var(--muted);font-size:.85rem;margin-bottom:8px}
 
 /* ---- experience / timeline ---- */
-.xp-card{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#0a1c26ee,#041018ee);margin-bottom:18px;overflow:hidden}
+.xp-card{border:1px solid var(--line);border-radius:15px;background:var(--card-bg);margin-bottom:18px;overflow:hidden;transition:background .4s ease}
 .xp-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 22px;cursor:pointer;flex-wrap:wrap}
 .xp-head:hover{background:#27e7ff08}
 .xp-titles h3{font-size:1.15rem;margin-bottom:3px}
@@ -101,7 +161,7 @@ section{padding:64px 0}
 .xp-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
 .xp-card.open .xp-body{max-height:1400px}
 .xp-body-in{padding:0 22px 22px}
-.xp-body-in p.macro{color:#c5dbe1;line-height:1.7;margin:0 0 14px}
+.xp-body-in p.macro{color:var(--text-soft);line-height:1.7;margin:0 0 14px}
 .xp-body-in ul{margin:0;padding:0;list-style:none}
 .xp-body-in li{position:relative;padding:0 0 12px 20px;color:var(--muted);line-height:1.6}
 .xp-body-in li:before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
@@ -111,7 +171,7 @@ section{padding:64px 0}
 .progress-chip b{color:var(--mint);font-weight:600}
 
 /* ---- calendar ---- */
-.cal{border:1px solid var(--line);border-radius:15px;overflow:auto;background:#031018}
+.cal{border:1px solid var(--line);border-radius:15px;overflow:auto;background:var(--cal-bg);transition:background .4s ease}
 .calhead{padding:18px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:var(--panel3)}
 .calhead b{font-family:var(--font-display);font-size:1.05rem}
 .legend{color:var(--muted);font-size:.76rem;display:flex;gap:14px;flex-wrap:wrap}
@@ -119,8 +179,8 @@ section{padding:64px 0}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .calgrid{display:grid;grid-template-columns:66px repeat(5,1fr);min-width:760px}
 .cell{min-height:46px;padding:8px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);font-size:.7rem;font-family:var(--font-mono)}
-.day{text-align:center;font-weight:700;font-family:var(--font-display);letter-spacing:.05em;background:#07151d;position:sticky;top:0}
-.time{text-align:right;color:var(--muted);background:#061119}
+.day{text-align:center;font-weight:700;font-family:var(--font-display);letter-spacing:.05em;background:var(--cal-day-bg);position:sticky;top:0}
+.time{text-align:right;color:var(--muted);background:var(--cal-time-bg)}
 .flexible{background:#ffc15c10;color:#ffd68a;cursor:pointer}
 .flexible:hover,.flexible.sel{background:#ffc15c26;outline:1px solid #ffc15c77}
 .open{background:#29f0ba10;color:#a9ffe6;cursor:pointer}
@@ -130,11 +190,11 @@ section{padding:64px 0}
 .notice{margin:14px;padding:12px 14px;border:1px solid #ff536c44;border-radius:8px;color:#ffc0c8;background:#ff536c0d;font-size:.85rem}
 .book{margin-top:20px}
 .book h3{margin-bottom:4px}
-.book input{width:100%;padding:11px 12px;margin:8px 0;background:#02090e;border:1px solid var(--line);color:#fff;border-radius:7px;font-family:var(--font-body);font-size:.9rem}
+.book input{width:100%;padding:11px 12px;margin:8px 0;background:var(--input-bg);border:1px solid var(--line);color:var(--input-text);border-radius:7px;font-family:var(--font-body);font-size:.9rem}
 .book input::placeholder{color:var(--dim)}
 .book-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mailrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.preview{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:9px;background:#020a0f;color:var(--muted);font-size:.82rem;line-height:1.7;white-space:pre-wrap}
+.preview{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--input-bg);color:var(--muted);font-size:.82rem;line-height:1.7;white-space:pre-wrap}
 
 /* ---- footer / connect ---- */
 .connect{border-top:1px solid var(--line);padding-top:34px;margin-top:10px}
@@ -155,7 +215,10 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
   .links{gap:2px}
   .nav button{padding:8px 10px;font-size:.82rem}
   .hero h1{font-size:3.2rem}
-  .visual{height:280px}
+  .visual{height:230px}
+  .visual:before{width:210px;height:210px}
+  .visual:after{width:180px;height:180px}
+  .portrait{width:170px;height:170px}
   .calgrid{min-width:640px}
 }
 </style>
@@ -170,30 +233,44 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
     <button onclick="tab('about',this)">About</button>
     <button onclick="tab('experience',this)">Experience</button>
     <button onclick="tab('calendar',this)">Calendar</button>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀ Light</button>
   </div>
 </nav>
 
 <main class="wrap">
+  <div class="cable" aria-hidden="true">
+    <div class="cable-track"></div>
+    <div class="cable-spark"></div>
+    <div class="cable-node" data-section="home" style="top:40px"></div>
+    <div class="cable-node" data-section="about" style="top:25%"></div>
+    <div class="cable-node" data-section="experience" style="top:55%"></div>
+    <div class="cable-node" data-section="calendar" style="top:85%"></div>
+  </div>
 
   <!-- HOME -->
-  <section id="home">
+  <section id="home" class="bgsec">
     <div class="hero">
-      <div>
+      <div class="hero-text">
         <div class="ey">Welcome / Professional workspace</div>
-        <h1>Hello.<br>I'm <span>Xavier</span>.</h1>
-        <p class="lead"><b>OHL Planning &amp; Project Controls Engineer, Ayrshire, Scotland.</b><br>
+        <h1>Hello, I'm<br><span>Xavier Mascarenhas</span>.</h1>
+        <p class="lead"><span class="role-title">OHL Planning &amp; Project Controls Engineer, Ayrshire, Scotland.</span>
         A results-driven engineer with a strong foundation in applied research and development, I specialise in directing complex engineering programs, driving operational performance, and delivering strategic technical initiatives across utility infrastructure.</p>
-        <div class="actions">
-          <button class="btn primary" onclick="tab('calendar')">Check availability</button>
-          <a class="btn" href="assets/Xavier_Mascarenhas_CV.pdf" download>⭳ Download CV</a>
-        </div>
       </div>
       <div class="visual"><img class="portrait" src="assets/xavier-photo.jpg" alt="Xavier Mascarenhas"></div>
+      <div class="actions">
+        <button class="btn primary" onclick="tab('calendar')">Check availability</button>
+        <a class="btn" href="assets/Xavier_Mascarenhas_CV.pdf" download>⭳ Download CV</a>
+      </div>
+      <div class="contact-row">
+        <a class="pill" href="https://www.linkedin.com/in/xavier-mascarenhas-1676471aa/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        <a class="pill" href="mailto:xavier.mascarenhas.energy@gmail.com">✉ Email</a>
+        <a class="pill" href="tel:+351936111602">☎ Phone</a>
+      </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about" hidden>
+  <section id="about" class="bgsec">
     <div class="ey">About me</div>
     <h2 class="section-title">Engineering, control &amp; continuous improvement.</h2>
     <p class="sub">From materials research to utility-scale programme delivery.</p>
@@ -249,7 +326,7 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
   </section>
 
   <!-- EXPERIENCE -->
-  <section id="experience" hidden>
+  <section id="experience" class="bgsec">
     <div class="ey">Career path</div>
     <h2 class="section-title">From scientific R&amp;D to operational leadership.</h2>
     <p class="sub">Click a role for the full detail — the macro view first, the specifics on demand.</p>
@@ -267,8 +344,8 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
         </div>
       </div>
       <div class="xp-body"><div class="xp-body-in">
-        <p class="macro"><b style="color:#c5dbe1">Executive Summary</b><br>Progressed from Planning Engineer to OHL Planning &amp; Project Controls Engineer at <a class="linktag" href="https://www.gaeltecutilities.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Gaeltec Utilities UK</a>, overseeing end-to-end Overhead Line programme scheduling, performance tracking, and client reporting across major utility network contracts. Built robust project controls to reduce schedule slippage, track commercial variations, and drive client-critical compliance and risk-mitigation programmes through to final sign-off. Backed by prior R&amp;D leadership at <a class="linktag" href="https://www.vgcolab.com/pt" target="_blank" rel="noopener" onclick="event.stopPropagation()">VGColab</a>, where I delivered high-impact energy storage projects, generated patented IP, and mentored researchers.</p>
-        <p class="macro" style="margin-top:14px"><b style="color:#c5dbe1">Core Capabilities</b></p>
+        <p class="macro"><b style="color:var(--text-soft)">Executive Summary</b><br>Progressed from Planning Engineer to OHL Planning &amp; Project Controls Engineer at <a class="linktag" href="https://www.gaeltecutilities.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Gaeltec Utilities UK</a>, overseeing end-to-end Overhead Line programme scheduling, performance tracking, and client reporting across major utility network contracts. Built robust project controls to reduce schedule slippage, track commercial variations, and drive client-critical compliance and risk-mitigation programmes through to final sign-off. Backed by prior R&amp;D leadership at <a class="linktag" href="https://www.vgcolab.com/pt" target="_blank" rel="noopener" onclick="event.stopPropagation()">VGColab</a>, where I delivered high-impact energy storage projects, generated patented IP, and mentored researchers.</p>
+        <p class="macro" style="margin-top:14px"><b style="color:var(--text-soft)">Core Capabilities</b></p>
         <ul>
           <li><b>Programme &amp; Schedule Management:</b> Build and maintain OHL schedules aligned with client milestones, materials, and field resources to protect on-time delivery and reduce operational risk.</li>
           <li><b>SPEN Hazards &amp; Defects Management:</b> Own the full lifecycle—data logging, personnel coordination, field inspections, evidence verification, final compliance sign-off, financial productivity, and invoicing.</li>
@@ -349,12 +426,12 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
       </div></div>
     </div>
 
-    <p class="sub" style="margin-top:10px"><b style="color:#c5dbe1">Early career (2010 – 2017):</b> Before moving into engineering and R&amp;D, worked across events and festivals (beverage service), weddings, construction, deliveries and restaurants in Portugal — hands-on roles that built a strong work ethic and adaptability.</p>
-    <p class="sub" style="margin-top:6px"><b style="color:#c5dbe1">Additional experience:</b> Concession vendor, 2east (international events across Europe), 2012 – 2025.</p>
+    <p class="sub" style="margin-top:10px"><b style="color:var(--text-soft)">Early career (2010 – 2017):</b> Before moving into engineering and R&amp;D, worked across events and festivals (beverage service), weddings, construction, deliveries and restaurants in Portugal — hands-on roles that built a strong work ethic and adaptability.</p>
+    <p class="sub" style="margin-top:6px"><b style="color:var(--text-soft)">Additional experience:</b> Concession vendor, 2east (international events across Europe), 2012 – 2025.</p>
   </section>
 
   <!-- CALENDAR -->
-  <section id="calendar" hidden>
+  <section id="calendar" class="bgsec">
     <div class="ey">Availability</div>
     <h2 class="section-title">Bookable working calendar</h2>
     <p class="sub">Monday–Friday, 08:00–20:00. Amber hours are flexible — worth asking. Mint hours from 17:00 are open and available. Tuesday is off-limits; Thursday afternoons carry a fixed commitment.</p>
@@ -394,16 +471,47 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
 <footer>Xavier Mascarenhas · OHL Planning &amp; Project Controls Engineer · Interactive professional workspace</footer>
 
 <script>
-/* ---------- tabs ---------- */
+/* ---------- scroll navigation (continuous single-page scroll) ---------- */
 const ids=['home','about','experience','calendar'];
-function tab(id,btn){
-  ids.forEach(x=>{const el=document.getElementById(x); if(x===id){el.hidden=false; el.classList.add('fadein');} else {el.hidden=true; el.classList.remove('fadein');}});
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  let target=btn;
-  if(!target){ target=[...document.querySelectorAll('.nav button')].find(b=>b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'")); }
-  if(target) target.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+function tab(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+/* scroll-spy: highlight the nav button + cable node for the section in view */
+const navButtons={};
+document.querySelectorAll('.nav .links button[onclick]').forEach(b=>{
+  const m=b.getAttribute('onclick').match(/tab\('(\w+)'/);
+  if(m) navButtons[m[1]]=b;
+});
+const accentMap={home:'var(--cyan)',about:'var(--mint)',experience:'var(--amber)',calendar:'var(--coral)'};
+const setActive=(id)=>{
+  Object.values(navButtons).forEach(b=>b.classList.remove('active'));
+  if(navButtons[id]) navButtons[id].classList.add('active');
+  document.querySelectorAll('.cable-node').forEach(n=>n.classList.toggle('active',n.dataset.section===id));
+  document.documentElement.style.setProperty('--accent-live',accentMap[id]||'var(--cyan)');
+};
+const spy=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) setActive(e.target.id); });
+},{rootMargin:'-42% 0px -42% 0px',threshold:0});
+ids.forEach(id=>{const el=document.getElementById(id); if(el) spy.observe(el);});
+
+/* ---------- dark / light theme ---------- */
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  applyTheme(cur);
+  try{localStorage.setItem('xm-theme',cur);}catch(e){}
+}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const btn=document.getElementById('themeToggle');
+  if(btn) btn.textContent = t==='light' ? '🌙 Dark' : '☀ Light';
+}
+(function initTheme(){
+  let saved='dark';
+  try{saved=localStorage.getItem('xm-theme')||'dark';}catch(e){}
+  applyTheme(saved);
+})();
 
 /* ---------- experience accordion ---------- */
 function toggleXp(id){
@@ -413,14 +521,11 @@ function toggleXp(id){
   if(!wasOpen){ card.classList.add('open'); card.querySelector('.xp-toggle').textContent='×'; }
 }
 function openExperience(id){
-  tab('experience');
-  setTimeout(()=>{
-    document.querySelectorAll('.xp-card').forEach(c=>{c.classList.remove('open'); c.querySelector('.xp-toggle').textContent='+';});
-    const card=document.getElementById(id);
-    card.classList.add('open');
-    card.querySelector('.xp-toggle').textContent='×';
-    card.scrollIntoView({behavior:'smooth',block:'center'});
-  },120);
+  document.querySelectorAll('.xp-card').forEach(c=>{c.classList.remove('open'); c.querySelector('.xp-toggle').textContent='+';});
+  const card=document.getElementById(id);
+  card.classList.add('open');
+  card.querySelector('.xp-toggle').textContent='×';
+  card.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
 /* ---------- calendar ---------- */
