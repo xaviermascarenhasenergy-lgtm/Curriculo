@@ -64,13 +64,16 @@ h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.01em;text-wrap:balan
 ::selection{background:var(--cyan);color:#031017}
 
 /* ---- shell / nav ---- */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .4s ease}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;padding:14px 3%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .4s ease}
 .brand{font-family:var(--font-display);font-weight:700;letter-spacing:.06em;font-size:1.05rem;white-space:nowrap;display:flex;align-items:center;gap:0}
 .nav-avatar{width:0;height:36px;border-radius:50%;object-fit:cover;object-position:center 18%;margin-right:0;opacity:0;border:2px solid var(--cyan);box-shadow:0 0 10px #27e7ff66;transition:width .3s ease,opacity .3s ease,margin .3s ease;flex:none}
 body.past-home .nav-avatar{width:36px;opacity:1;margin-right:10px}
-.nav-contact{display:flex;gap:8px;max-width:0;overflow:hidden;opacity:0;transition:max-width .35s ease,opacity .3s ease}
-body.past-home .nav-contact{max-width:640px;opacity:1}
+.nav-contact{display:flex;gap:8px;max-width:0;margin-left:0;overflow:hidden;opacity:0;font-family:var(--font-body);font-weight:500;letter-spacing:0;transition:max-width .35s ease,opacity .3s ease,margin .3s ease}
+body.past-home .nav-contact{max-width:640px;margin-left:16px;opacity:1}
 .nav-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#27e7ff0d;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap;transition:.15s}
+.pill-short{display:none}
+@media(max-width:1560px){.nav-pill .pill-full{display:none}.nav-pill .pill-short{display:inline}}
+@media(max-width:1180px){.nav button{padding:9px 10px}}
 .nav-pill:hover{background:#27e7ff1e;border-color:#27e7ff}
 .btn-schedule{font-family:var(--font-display);font-weight:600;letter-spacing:.04em;background:linear-gradient(135deg,#10bfdc,#087d9d);border:0;color:#03141a;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:.92rem;white-space:nowrap;transition:.15s}
 .btn-schedule:hover{filter:brightness(1.08)}
@@ -85,7 +88,7 @@ body.past-home .nav-contact{max-width:640px;opacity:1}
 .theme-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
 
 .wrap{width:100%;margin:auto;position:relative;padding:0 4%;box-sizing:border-box}
-main.wrap{padding-left:26px}
+main.wrap{padding-left:52px}
 section{padding:64px 0;position:relative;isolation:isolate}
 section.bgsec:before{content:'';position:absolute;inset:-8px;z-index:-2;background-size:cover;background-position:center;filter:var(--bg-filter);opacity:var(--bg-opacity);transition:opacity .4s ease,filter .4s ease}
 section.bgsec:after{content:'';position:absolute;inset:-2px;z-index:-1;background:radial-gradient(circle at 70% 22%,transparent 0%,var(--ink) 62%),linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,transparent 60%)}
@@ -97,12 +100,23 @@ section.bgsec:after{content:'';position:absolute;inset:-2px;z-index:-1;backgroun
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ---- electricity cable (scroll transition) ---- */
-.cable{position:absolute;top:0;bottom:0;left:-26px;width:26px;display:flex;justify-content:center;z-index:5;pointer-events:none}
-.cable-track{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--line) 4%,var(--line) 96%,transparent);box-shadow:0 0 10px var(--accent-live)}
-.cable-spark{position:absolute;left:50%;width:9px;height:46px;margin-left:-4.5px;border-radius:5px;background:linear-gradient(to bottom,transparent,var(--accent-live),transparent);filter:drop-shadow(0 0 6px var(--accent-live));animation:spark-flow 3.6s linear infinite}
-@keyframes spark-flow{0%{top:-10%}100%{top:110%}}
-.cable-node{position:absolute;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--panel);border:2px solid var(--line);transition:.3s;box-shadow:0 0 0 0 transparent}
-.cable-node.active{border-color:var(--accent-live);background:var(--accent-live);box-shadow:0 0 16px var(--accent-live),0 0 34px var(--accent-live)}
+.cable{position:absolute;top:0;bottom:0;left:10px;width:26px;z-index:5;pointer-events:none}
+/* dead conductor (full length) */
+.cable-track{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(to bottom,transparent,var(--line) 2%,var(--line) 98%,transparent)}
+/* energised conductor: grows from the top down to the active node */
+.cable-fill{position:absolute;top:0;left:50%;width:3px;margin-left:-1.5px;height:var(--cable-fill,0px);background:linear-gradient(to bottom,transparent,var(--accent-live) 40px);box-shadow:0 0 8px var(--accent-live),0 0 18px var(--accent-live);border-radius:2px;transition:height .9s cubic-bezier(.65,0,.35,1),background .4s ease,box-shadow .4s ease;overflow:hidden}
+/* ambient current flowing inside the energised part */
+.cable-fill:after{content:'';position:absolute;left:0;right:0;height:60px;background:linear-gradient(to bottom,transparent,#fff,transparent);opacity:.75;animation:spark-flow 2.4s linear infinite}
+@keyframes spark-flow{0%{top:-60px}100%{top:100%}}
+/* surge that travels node → node on each section change */
+.cable-surge{position:absolute;left:50%;width:10px;height:54px;margin-left:-5px;margin-top:-27px;border-radius:6px;background:linear-gradient(to bottom,transparent,#fff 45%,var(--accent-live) 55%,transparent);filter:drop-shadow(0 0 8px var(--accent-live)) drop-shadow(0 0 16px var(--accent-live));opacity:0}
+.cable-node{position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;margin-top:-7px;border-radius:50%;background:var(--panel);border:2px solid var(--line);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
+.cable-node.passed{border-color:var(--accent-live)}
+.cable-node.active{border-color:var(--accent-live);background:var(--accent-live);transform:scale(1.15);box-shadow:0 0 16px var(--accent-live),0 0 34px var(--accent-live);animation:node-hum 1.8s ease-in-out infinite}
+.cable-node.zap{animation:node-zap .5s ease-out}
+@keyframes node-hum{50%{box-shadow:0 0 10px var(--accent-live),0 0 22px var(--accent-live)}}
+@keyframes node-zap{0%{transform:scale(1.9);box-shadow:0 0 30px #fff,0 0 60px var(--accent-live)}100%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.cable-fill{transition:none}.cable-fill:after,.cable-node.active{animation:none}}
 @media(max-width:980px){.cable{display:none}main.wrap{padding-left:0}}
 .ey{color:var(--cyan);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
 .section-title{font-size:clamp(1.7rem,3.4vw,2.35rem);margin:8px 0;font-weight:700}
@@ -237,16 +251,17 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
 
 
 <nav class="nav">
-  <div class="brand"><img class="nav-avatar" src="assets/xavier-photo.jpg" alt="">Xavier Mascarenhas</div>
+  <div class="brand"><img class="nav-avatar" src="assets/xavier-photo.jpg" alt="">Xavier Mascarenhas
+    <div class="nav-contact">
+      <a class="nav-pill" href="https://www.linkedin.com/in/xavier-mascarenhas-1676471aa/" target="_blank" rel="noopener" title="LinkedIn">🔗 LinkedIn</a>
+      <a class="nav-pill" href="mailto:xavier.mascarenhas.energy@gmail.com" title="xavier.mascarenhas.energy@gmail.com">✉ <span class="pill-full">xavier.mascarenhas.energy@gmail.com</span><span class="pill-short">Email</span></a>
+      <a class="nav-pill" href="tel:+351936111602" title="Phone">☎ +351 936 111 602</a>
+    </div>
+  </div>
   <div class="links">
     <button class="active" onclick="tab('home',this)">Home</button>
     <button onclick="tab('about',this)">About</button>
     <button onclick="tab('experience',this)">Experience</button>
-    <div class="nav-contact">
-      <a class="nav-pill" href="https://www.linkedin.com/in/xavier-mascarenhas-1676471aa/" target="_blank" rel="noopener" title="LinkedIn">🔗 LinkedIn</a>
-      <a class="nav-pill" href="mailto:xavier.mascarenhas.energy@gmail.com" title="Email">✉ xavier.mascarenhas.energy@gmail.com</a>
-      <a class="nav-pill" href="tel:+351936111602" title="Phone">☎ +351 936 111 602</a>
-    </div>
     <button class="btn-schedule" onclick="tab('calendar',this)">Schedule interview</button>
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀ Light</button>
   </div>
@@ -255,11 +270,12 @@ footer{padding:30px 0 50px;text-align:center;color:#5f838c;font-size:.8rem}
 <main class="wrap">
   <div class="cable" aria-hidden="true">
     <div class="cable-track"></div>
-    <div class="cable-spark"></div>
-    <div class="cable-node" data-section="home" style="top:40px"></div>
-    <div class="cable-node" data-section="about" style="top:25%"></div>
-    <div class="cable-node" data-section="experience" style="top:55%"></div>
-    <div class="cable-node" data-section="calendar" style="top:85%"></div>
+    <div class="cable-fill"></div>
+    <div class="cable-surge"></div>
+    <div class="cable-node" data-section="home"></div>
+    <div class="cable-node" data-section="about"></div>
+    <div class="cable-node" data-section="experience"></div>
+    <div class="cable-node" data-section="calendar"></div>
   </div>
 
   <!-- HOME -->
@@ -500,12 +516,56 @@ document.querySelectorAll('.nav .links button[onclick]').forEach(b=>{
   if(m) navButtons[m[1]]=b;
 });
 const accentMap={home:'var(--cyan)',about:'var(--mint)',experience:'var(--amber)',calendar:'var(--coral)'};
+/* cable: pin each node to the top of its section, so the conductor runs tab to tab */
+const cable=document.querySelector('.cable');
+const cableNodes=[...document.querySelectorAll('.cable-node')];
+const surge=document.querySelector('.cable-surge');
+const nodeTop={};
+let activeId=null;
+function placeNodes(){
+  cableNodes.forEach(n=>{
+    const sec=document.getElementById(n.dataset.section);
+    if(!sec) return;
+    const y=sec.offsetTop+74;           /* aligns with the section eyebrow label */
+    nodeTop[n.dataset.section]=y;
+    n.style.top=y+'px';
+  });
+  if(activeId) cable.style.setProperty('--cable-fill',nodeTop[activeId]+'px');
+}
+placeNodes();
+window.addEventListener('load',placeNodes);
+window.addEventListener('resize',placeNodes);
+if('ResizeObserver' in window) new ResizeObserver(placeNodes).observe(document.querySelector('main'));
+
+function runSurge(from,to){
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const target=cableNodes.find(n=>n.dataset.section===to);
+  const finish=()=>{ if(target){ target.classList.remove('zap'); void target.offsetWidth; target.classList.add('zap'); } };
+  if(reduce||!surge.animate||nodeTop[from]==null){ finish(); return; }
+  const a=surge.animate([
+    {top:nodeTop[from]+'px',opacity:0},
+    {opacity:1,offset:.12},
+    {opacity:1,offset:.88},
+    {top:nodeTop[to]+'px',opacity:0}
+  ],{duration:850,easing:'cubic-bezier(.65,0,.35,1)'});
+  a.onfinish=finish;
+}
+
 const setActive=(id)=>{
+  if(id===activeId) return;
+  const prev=activeId; activeId=id;
   Object.values(navButtons).forEach(b=>b.classList.remove('active'));
   if(navButtons[id]) navButtons[id].classList.add('active');
-  document.querySelectorAll('.cable-node').forEach(n=>n.classList.toggle('active',n.dataset.section===id));
+  const idx=ids.indexOf(id);
+  cableNodes.forEach(n=>{
+    n.classList.toggle('active',n.dataset.section===id);
+    n.classList.toggle('passed',ids.indexOf(n.dataset.section)<idx);
+  });
   document.documentElement.style.setProperty('--accent-live',accentMap[id]||'var(--cyan)');
   document.body.classList.toggle('past-home',id!=='home');
+  placeNodes();
+  cable.style.setProperty('--cable-fill',(nodeTop[id]||0)+'px');
+  if(prev) runSurge(prev,id);
 };
 const spy=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting) setActive(e.target.id); });
